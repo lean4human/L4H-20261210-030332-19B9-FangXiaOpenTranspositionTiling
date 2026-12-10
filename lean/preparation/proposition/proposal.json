@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $S_n$ be the symmetric group on $\\{1,\\ldots,n\\}$, and let",
+      "id": "symmetric-group",
+      "lean_fragment": "def FangXiaOpenTranspositionTiling.transpositions (n : ℕ) : Set (Equiv.Perm (Fin n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nT_n^*=\\{(i\\,j)\\mid 1\\le i<j\\le n\\}\n$$\nbe the set of all transpositions.",
+      "id": "transpositions",
+      "lean_fragment": "{t | ∃ i j : Fin n, i ≠ j ∧ t = Equiv.swap i j}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every $g\\in S_n$ has a unique ordered pair $(t,y)\\in T_n^*\\times Y$ with $g=t\\,y$",
+      "id": "unique-left-factorization",
+      "lean_fragment": "∀ g : Equiv.Perm (Fin n), ∃! pair : Equiv.Perm (Fin n) × Equiv.Perm (Fin n),\n    pair.1 ∈ FangXiaOpenTranspositionTiling.transpositions n ∧\n      pair.2 ∈ Y ∧ pair.1 * pair.2 = g",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The transposition $(i\\,j)$ swaps $i$ and $j$ and fixes all other letters. Products of permutations are composed from right to left. Each transposition is its own inverse, so a right tiling has an equivalent left tiling with complement $Y^{-1}=\\{y^{-1}\\mid y\\in Y\\}$.",
+      "id": "swap-and-inversion-conventions",
+      "lean_fragment": "pair.1 ∈ FangXiaOpenTranspositionTiling.transpositions n ∧\n      pair.2 ∈ Y ∧ pair.1 * pair.2 = g",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $n\\ge 4$, is it impossible to choose a subset $Y\\subseteq S_n$",
+      "id": "nonexistence-all-degrees-at-least-four",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 4 ≤ n → ¬ ∃ Y : Set (Equiv.Perm (Fin n)),\n    FangXiaOpenTranspositionTiling.isTiling Y",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-419c53865c3040cd1aef72679460d47d45f210bf",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses this open conjecture using permutations of Fin n, swaps of distinct letters, and uniqueness of an ordered pair. It preserves the universal range from degree four and uses the equivalent left-tiling convention.",
+      "credit": "Teng Fang and Binzhou Xia state the conjecture in arXiv:2506.00360v3, Conjecture 4.1, page 10. They record the degree-four exclusion and cite a partial criterion of Rothaus and Thompson on page 3.",
+      "motivation": "Fang and Xia ask whether the full set of transpositions can supply a unique factorization of every element of the symmetric group with one common complement. On page 4 this is also the existence question for a total perfect code in the transposition Cayley graph.",
+      "statement": "Let $S_n$ be the symmetric group on $\\{1,\\ldots,n\\}$, and let\n$$\nT_n^*=\\{(i\\,j)\\mid 1\\le i<j\\le n\\}\n$$\nbe the set of all transpositions. For every integer $n\\ge 4$, is it impossible to choose a subset $Y\\subseteq S_n$ such that every $g\\in S_n$ has a unique ordered pair $(t,y)\\in T_n^*\\times Y$ with $g=t\\,y$?",
+      "title": "Fang–Xia Conjecture 4.1 on tiling the symmetric group by transpositions alone"
+    },
+    "zh": {
+      "contribution": "Lean 用有限字母集上的置换、两个不同字母的交换及有序对的唯一存在来表达铺砌，并对所有从四起的次数断言这种补集不存在。换位的逆封闭性使左铺砌的表述涵盖原文的两个方向。",
+      "credit": "Teng Fang 与 Binzhou Xia 在 arXiv:2506.00360v3 第 10 页提出猜想 4.1 并记录次数四的排除。第 3 页将排除部分次数的判据归于 Rothaus 与 Thompson。",
+      "motivation": "给定全体换位，问题是能否用同一个补集为对称群每个元素给出唯一的有序乘积分解。论文第 4 页将这种铺砌等价地表述为换位凯莱图中的全完美码。",
+      "statement": "设 $S_n$ 为 $\\{1,\\ldots,n\\}$ 上的对称群，记全体换位的集合为\n$$\nT_n^*=\\{(i\\,j)\\mid 1\\le i<j\\le n\\}.\n$$\n是否对每个整数 $n\\ge 4$，都不存在子集 $Y\\subseteq S_n$，使得对每个 $g\\in S_n$，恰有一个有序对 $(t,y)\\in T_n^*\\times Y$ 满足 $g=t\\,y$？",
+      "title": "Fang–Xia 关于仅用换位铺砌对称群的猜想 4.1"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-030332-19B9-FangXiaOpenTranspositionTiling",
+  "review_scope": {
+    "boundary_cases": "The degree four is included. The alphabet then has four letters and the swap set has six elements. The paper treats n = 4 explicitly before discussing higher degrees.",
+    "correspondence": {
+      "conclusion": "At each admissible degree there is no such Y. The registered proposition expresses the conjecture, and one admissible tiling would establish its negation.",
+      "correspondence": "Relabeling preserves multiplication and swaps. Reversing the displayed equality preserves its solutions. Inverting products shows why absence of left tiling is equivalent to absence of either kind of tiling in the paper.",
+      "definitions": "Relabel the alphabet to Fin n. Swaps of distinct letters give T_n^*. A tiling uniquely decomposes each group element into an ordered product using one shared complement Y.",
+      "hypotheses": "The bound n ≥ 4 is inclusive. Y ranges over all subsets of the symmetric group and the product variable ranges over the entire group.",
+      "reviewer": "site-review-MovPTaU-1p2BO8gfNEs7Z8tUdcJUKrR3jBdjFydVxIM",
+      "scope": "The target uses the transposition set alone. The same question is expressed by total perfect codes on p. 4 and the independence threshold in Lemma 4.3(b), (e). The identity-adjoined clause has its own record.",
+      "source_statement": "The scope is the second clause of Conjecture 4.1 in Fang and Xia, arXiv:2506.00360v3, p. 10. Pages 1 and 2 supply the tiling and transposition definitions."
+    },
+    "dependencies": "The Lean file imports Mathlib and uses permutation, swap, and set vocabulary. The paper-level comparison uses finite relabeling and inversion in the symmetric group.",
+    "domains": "Natural degrees with 4 ≤ n are exactly the integers in the frozen statement’s range. Fin n denotes the letters, Equiv.Perm denotes the symmetric group, and Y uses its full set type.",
+    "nonvacuity": "The degree guard is attained at four and at every greater integer. Transpositions exist at each such degree, and the factorization for the identity forces any tiling complement to be nonempty.",
+    "preparer": "site-publication-419c53865c3040cd1aef72679460d47d45f210bf",
+    "reviewer": "site-review-MovPTaU-1p2BO8gfNEs7Z8tUdcJUKrR3jBdjFydVxIM",
+    "source_sha256": "baebf936fd4abb5f9c270b9a8d0231cb2cc043c8191dec3dc2a1f2b65761d210",
+    "target_digest": "02ef3bdb7cd996858daa73e564176fa095122e4eb9a66dd0c37054c64d687c97"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Teng Fang",
+      "Binzhou Xia"
+    ],
+    "locator": "Conjecture 4.1, second clause, p. 10. The group tiling convention is on p. 1, and the definition of Tₙ∗ is on p. 2.",
+    "path": "README.md",
+    "prior_credit": "Fang and Xia state the exclusion for n = 4 immediately after Conjecture 4.1. On p. 3, they report a partial nonexistence criterion of Rothaus and Thompson and give further necessary conditions in Theorem 1.7 and Corollary 1.8.",
+    "revision": "419c53865c3040cd1aef72679460d47d45f210bf",
+    "sha256": "baebf936fd4abb5f9c270b9a8d0231cb2cc043c8191dec3dc2a1f2b65761d210"
+  },
+  "source_digest": "baebf936fd4abb5f9c270b9a8d0231cb2cc043c8191dec3dc2a1f2b65761d210",
+  "sources": {
+    "README.md": {
+      "sha256": "baebf936fd4abb5f9c270b9a8d0231cb2cc043c8191dec3dc2a1f2b65761d210"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- All transpositions in the symmetric group on `Fin n`. -/\ndef FangXiaOpenTranspositionTiling.transpositions (n : ℕ) : Set (Equiv.Perm (Fin n)) :=\n  {t | ∃ i j : Fin n, i ≠ j ∧ t = Equiv.swap i j}\n\n/-- Left tiling with complement `Y`, with uniqueness of the ordered factor pair. -/\ndef FangXiaOpenTranspositionTiling.isTiling {n : ℕ} (Y : Set (Equiv.Perm (Fin n))) : Prop :=\n  ∀ g : Equiv.Perm (Fin n), ∃! pair : Equiv.Perm (Fin n) × Equiv.Perm (Fin n),\n    pair.1 ∈ FangXiaOpenTranspositionTiling.transpositions n ∧\n      pair.2 ∈ Y ∧ pair.1 * pair.2 = g\n\n/-- Fang–Xia Conjecture 4.1, second clause, on tiling by the transpositions alone. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 4 ≤ n → ¬ ∃ Y : Set (Equiv.Perm (Fin n)),\n    FangXiaOpenTranspositionTiling.isTiling Y\n",
+    "state": "preparing",
+    "target_digest": "02ef3bdb7cd996858daa73e564176fa095122e4eb9a66dd0c37054c64d687c97"
+  },
+  "target_id": "proposition"
+}

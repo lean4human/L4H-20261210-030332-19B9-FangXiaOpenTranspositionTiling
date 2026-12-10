@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first admissible alphabet consists of the four letters 1 through 4, corresponding to values 0 through 3 of Fin 4.",
+      "clause": "symmetric-group",
+      "conclusion": "Both factors and the product variable belong to the full symmetric group after relabeling.",
+      "definitions": "The bijection sending a paper letter i to the element of Fin n of value i − 1 induces an isomorphism of permutation groups by relabeling.",
+      "dependencies": "The Fin and Equiv.Perm types represent the alphabet and its group. Conjugation by the relabeling bijection preserves composition.",
+      "hypotheses": "The size n is the only parameter of the alphabet. Every permutation of Fin n is available, with either parity.",
+      "nonvacuity": "At every degree in scope the permutation group has an identity, so its universal product requirement always has an instance.",
+      "quantifiers": "For each admissible degree n, the letters range over the full n-element alphabet and g ranges over all its permutations.",
+      "scope_and_credit": "This is the symmetric group of Fang and Xia in the Introduction, with its alphabet given explicitly on page 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree four the set has six swaps. The distinction i ≠ j excludes the identity at degree four and all later degrees.",
+      "clause": "transpositions",
+      "conclusion": "The set comprises exactly the transpositions in the paper’s T_n^*, and every member moves two distinct letters.",
+      "definitions": "Equiv.swap exchanges the selected indices and fixes the other letters. Reversing the two indices gives the same permutation.",
+      "dependencies": "Equiv.swap supplies the two-letter exchange. Its symmetry and the finite relabeling explain the match to the displayed set.",
+      "hypotheses": "The paper orders the indices by i < j. Lean requires distinctness and uses set membership, so either order witnesses the same element.",
+      "nonvacuity": "Each n ≥ 4 has at least two distinct letters and hence admits a transposition in the fixed first-factor set.",
+      "quantifiers": "For each candidate permutation t, membership asks for two distinct indices i and j in Fin n whose swap equals t.",
+      "scope_and_credit": "Page 2 defines T_n^* by deleting the identity from T_n. This is the set used in the second clause of Conjecture 4.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equation applies at g = 1 and for every g in the proposed complement. The empty set cannot supply an ordered pair.",
+      "clause": "unique-left-factorization",
+      "conclusion": "For each g exactly one ordered pair satisfies these memberships and the equation t * y = g, equivalent by symmetry to g = t y.",
+      "definitions": "The membership conjuncts restrict the first coordinate to T_n^* and the second coordinate to the chosen subset Y.",
+      "dependencies": "This predicate uses the transposition set, set membership, the product type, unique existence, and permutation multiplication.",
+      "hypotheses": "The complement is any subset of the symmetric group. Its nonemptiness follows from the required factorization of the identity.",
+      "nonvacuity": "The identity instance requires an actual pair. Existence and uniqueness of the whole pair are both enforced by ∃!.",
+      "quantifiers": "After fixing Y, the universal quantifier over g precedes an existence-and-uniqueness quantifier over ordered pairs of permutations.",
+      "scope_and_credit": "Fang and Xia define tiling by unique product factorization on page 1. The first factor in the registered predicate is T_n^*.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Inversion fixes the identity and keeps the same degree. It carries any complement to a subset of the same symmetric group.",
+      "clause": "swap-and-inversion-conventions",
+      "conclusion": "Inverting g = y t yields g⁻¹ = t y⁻¹ and reversibly transports uniqueness. Right tiling by T_n^* is therefore equivalent to left tiling.",
+      "definitions": "Permutation multiplication is composition with the right factor applied first. The set inverse takes the inverse of each element of Y.",
+      "dependencies": "The equivalence uses the inverse-of-product law and the involution property of swaps. The Lean predicate uses the resulting left orientation.",
+      "hypotheses": "Every transposition is an involution, so inversion preserves T_n^*. Group inversion is a bijection between Y and its inverse set.",
+      "nonvacuity": "The transport sends each factor pair to a factor pair for the inverse element, preserving both its existence and uniqueness.",
+      "quantifiers": "For any Y giving a right tiling by T_n^*, the correspondence applies to every g and its unique pair with product g.",
+      "scope_and_credit": "Page 1 calls either direction a tiling and gives equivalence for inverse-closed sets. The swap set defined on page 2 meets that condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target includes n = 4, which the authors exclude just after the conjecture. The following n ≥ 5 discussion leaves the conjecture threshold at four.",
+      "clause": "nonexistence-all-degrees-at-least-four",
+      "conclusion": "The proposition asserts absence of a left tiling at every allowed degree. One allowed degree with a tiling complement would establish its negation.",
+      "definitions": "The target unfolds to a degree guard and the negation of an existential over sets of permutations, with isTiling as its predicate.",
+      "dependencies": "The target uses isTiling at the chosen degree. Inverse closure carries its nonexistence claim to the equivalent right-tiling formulation.",
+      "hypotheses": "An integer of degree at least four corresponds to a natural number of the same value. The threshold is inclusive and there is no upper bound.",
+      "nonvacuity": "The guard is satisfied already at n = 4 and at all greater naturals. Each one requires a nonexistence result for the full family of subsets.",
+      "quantifiers": "The target first quantifies over every natural degree n. Under 4 ≤ n it negates existence of a subset Y satisfying the entire tiling predicate.",
+      "scope_and_credit": "Fang and Xia’s Conjecture 4.1 on page 10 contains two clauses. The registered claim is the second. The first has its own permanent problem ID.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "230cbd417b7047b45dddf5cafa344ece2eecca077c73e046ab79eeaa9123fea2",
+  "repository": "lean4human/L4H-20261210-030332-19B9-FangXiaOpenTranspositionTiling",
+  "reviewer_operation": "site-review-MovPTaU-1p2BO8gfNEs7Z8tUdcJUKrR3jBdjFydVxIM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and both accepted locale fields present the second clause of Fang and Xia’s Conjecture 4.1 on p. 10. The group and the transposition set follow the alphabet and definition on p. 2. The product predicate covers every group element and gives precisely one ordered pair using the fixed set and the same complement, as required on p. 1. The identity forces nonempty factors, and inversion transports either tiling orientation to the other because swaps are self-inverse. The target negates existence of a complement at every degree from four. The neighboring identity-adjoined clause and the transitivity conjecture have separate targets. The total perfect code and independence threshold statements reformulate the registered clause.",
+  "source_digest": "baebf936fd4abb5f9c270b9a8d0231cb2cc043c8191dec3dc2a1f2b65761d210",
+  "target_id": "proposition"
+}
