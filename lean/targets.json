@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-030332-19B9-FangXiaOpenTranspositionTiling",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $S_n$ be the symmetric group on $\\{1,\\ldots,n\\}$, and let\n$$\nT_n^*=\\{(i\\,j)\\mid 1\\le i<j\\le n\\}\n$$\nbe the set of all transpositions. For every integer $n\\ge 4$, is it impossible to choose a subset $Y\\subseteq S_n$ such that every $g\\in S_n$ has a unique ordered pair $(t,y)\\in T_n^*\\times Y$ with $g=t\\,y$?",
+          "title": "Fang–Xia Conjecture 4.1 on tiling the symmetric group by transpositions alone",
+          "value": "A factorization by all transpositions is equivalent to a total perfect code in $\\operatorname{Cay}(S_n,T_n^*)$. Such a code would give every permutation exactly one neighbor in the code, including each permutation that belongs to the code."
+        },
+        "zh": {
+          "statement": "设 $S_n$ 为 $\\{1,\\ldots,n\\}$ 上的对称群，记全体换位的集合为\n$$\nT_n^*=\\{(i\\,j)\\mid 1\\le i<j\\le n\\}.\n$$\n是否对每个整数 $n\\ge 4$，都不存在子集 $Y\\subseteq S_n$，使得对每个 $g\\in S_n$，恰有一个有序对 $(t,y)\\in T_n^*\\times Y$ 满足 $g=t\\,y$？",
+          "title": "Fang–Xia 关于仅用换位铺砌对称群的猜想 4.1",
+          "value": "由全体换位给出的铺砌等价于凯莱图 $\\operatorname{Cay}(S_n,T_n^*)$ 中的全完美码。在这样的码中，每个置换都恰好有一个邻点属于该码，码内的置换同样满足这一要求。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Teng Fang",
+          "Binzhou Xia"
+        ],
+        "locator": "Conjecture 4.1, second clause, p. 10. The group tiling convention is on p. 1, and the definition of Tₙ∗ is on p. 2.",
+        "path": "README.md",
+        "prior_credit": "Fang and Xia state the exclusion for n = 4 immediately after Conjecture 4.1. On p. 3, they report a partial nonexistence criterion of Rothaus and Thompson and give further necessary conditions in Theorem 1.7 and Corollary 1.8.",
+        "revision": "419c53865c3040cd1aef72679460d47d45f210bf",
+        "sha256": "baebf936fd4abb5f9c270b9a8d0231cb2cc043c8191dec3dc2a1f2b65761d210"
+      },
+      "state": "preparing",
+      "target_digest": "02ef3bdb7cd996858daa73e564176fa095122e4eb9a66dd0c37054c64d687c97"
+    }
+  }
 }
